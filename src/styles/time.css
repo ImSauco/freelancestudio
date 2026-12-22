@@ -1,0 +1,84 @@
+﻿.workspace-main>header:has(.time-dock){position:sticky;top:0;z-index:15;background:#fffbf3;gap:14px}
+.workspace-main .business-head {min-width:0;overflow:hidden}
+.time-dock,.time-heading,.time-buttons,.time-row,.time-toast {display:flex;align-items:center;gap:8px}
+.time-dock {background:#ece8ff;border-radius:26px;padding:3px;gap:2px;flex-shrink:0;margin-left:auto}
+.time-dock button,.time-grid button,.time-history button,.time-toast button {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:36px;min-height:36px;border-radius:12px;font:700 14px Manrope,Arial,sans-serif;color:#493b9e;cursor:pointer}
+.time-dock button {border-radius:24px}
+.time-dock button:hover,.time-grid button:hover,.time-history button:hover {background:#e2dbff}
+.time-dock svg,.time-grid svg,.time-history svg {width:17px;height:17px}
+.time-dock .clock-link {padding:0 12px;font-variant-numeric:tabular-nums}
+.clock-link span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16vw}
+.clock-link i {width:9px;height:9px;border-radius:50%;background:#c77726}
+.clock-link .live {background:#00805b}
+.time-page {--paper:#fffefa;--purple:#5646b2;--border:#dedde4;overflow-wrap:anywhere}
+.time-page .page-title {flex-wrap:wrap}
+.time-page .workday-section {grid-template-columns:minmax(0,1.35fr) minmax(365px,1fr)}
+.time-page .workday-clock,.time-page .weekly-overtime {border-radius:20px;box-shadow:0 3px #17344909}
+.time-page .workday-main {grid-template-columns:160px minmax(0,1fr);gap:16px}
+.time-page .workday-progress {width:160px;height:160px}
+.time-page .workday-progress strong {font-size:22px}
+.time-page .workday-progress small {font-size:11px}
+.time-page .workday-clock-head>span,.time-page .workday-controls>span,.time-page .weekly-head span {font:700 14px Manrope,Arial,sans-serif;text-transform:none}
+.time-page .workday-clock-head i,.time-page .workday-controls p,.time-page .workday-controls label,.time-page .workday-controls button {font-size:13px;color:#364f60}
+.time-page .workday-actions .workday-start {color:white}
+.time-page .workday-controls>div {flex-wrap:wrap}
+.time-page .workday-actions button {flex:auto;padding:8px}
+.time-page .weekly-head {background:#19765f;flex-wrap:wrap;gap:6px;padding:16px}
+.time-page .weekly-head strong {font:700 14px Manrope,Arial,sans-serif}
+.time-page .weekly-table {padding:8px 12px}
+.time-page .weekly-row {grid-template-columns:1fr repeat(3,minmax(0,1fr));font-size:12px;gap:4px;font-variant-numeric:tabular-nums}
+.time-heading {justify-content:space-between;flex-wrap:wrap}
+.time-heading h2,.time-page .dir-empty h2 {font-size:21px;font-weight:700}
+.time-page small,.time-hint,.time-history p {display:block;font-size:14px;color:#516477}
+.time-hint {margin:4px 0 16px}
+.time-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.time-grid article,.time-history {padding:20px;background:#fffefa;border:1px solid #1734491c;border-radius:20px;box-shadow:0 3px #17344909}
+.time-grid article {display:flex;flex-direction:column}
+.time-grid .tracking {border-color:#6454bf;background:#f4f2ff}
+.time-grid .time-heading span {margin-right:auto;color:#5646b2;font-weight:700}
+.time-grid h3 {font-size:19px;font-weight:700;margin-bottom:12px}
+.time-grid strong {margin-top:auto;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.time-grid progress {accent-color:#6454bf;width:100%;margin:12px 0 6px}
+.time-grid .time-low {color:#b13e2a;font-weight:700}
+.time-buttons {margin-top:18px}
+.time-buttons button {background:#eeeaff;min-height:42px}
+.time-buttons button:first-child {flex:1;background:#5849b5;color:white}
+.time-buttons button:first-child:hover {background:#493b9e}
+.time-history {margin-top:22px}
+.time-history select {padding:9px;background:#f3f0ff;max-width:100%;border-radius:10px;font-size:14px}
+.time-history .time-heading {margin-bottom:16px}
+.time-row {padding:14px 0;border-top:1px solid #1734491c}
+.time-row strong {margin-left:auto}
+.time-toast {position:fixed;bottom:20px;right:20px;background:#173449;color:white;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:16px;z-index:60}
+.time-toast button {color:white}
+.time-page .modal-back,.time-page .modal-form {grid-template-columns:minmax(0,1fr)}
+.time-page .modal-form :is(label,select,input) {min-width:0;max-width:100%}
+@media(max-width:1210px){.time-page .workday-section {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .workspace-main>header:has(.time-dock){gap:5px;padding-inline:10px}
+ .workspace-main>header:has(.time-dock i) .business-head,.workspace-main>header:has(.time-dock) .today {display:none!important}
+ .time-dock {min-width:0;flex-shrink:1}
+ .time-dock button {min-width:38px;min-height:40px;font-size:12px}
+ .time-dock .clock-link {padding:0 7px;gap:5px}
+ .time-dock .clock-link span {max-width:18vw}
+ .time-dock:has(i) .clock-link:last-child span,.time-dock:has(i) .clock-link:last-child svg {display:none}
+ .time-dock:has(i) .clock-link:first-child:nth-last-child(4) span {display:none}
+ .time-page .workday-main {grid-template-columns:1fr}
+ .time-page .workday-controls>div {justify-content:center}
+ .time-page .workday-clock {padding:16px}
+ .time-page .weekly-row {font-size:11px}
+ .time-page .ledger-buttons button {padding:9px;font-size:13px}
+ .time-row {flex-wrap:wrap}
+ .time-row>div {width:100%}
+ .time-row strong {margin:0 auto 0 0}
+ .time-history {padding:15px}
+}
+.workspace-main>header>.time-dock {display:flex}
+.workspace-main>header .clock-link span {font:600 13px Manrope,Arial,sans-serif;letter-spacing:normal;color:#493b9e;text-transform:none}
+.workspace-main>header .clock-link b {font-size:14px;margin:0}
+.time-page .workday-controls>div:first-of-type button {font-size:13px}
+.time-grid progress {appearance:none;height:8px;overflow:hidden;border:0;border-radius:6px;background:#eeeaff}
+.time-grid progress::-webkit-progress-bar {background:#eeeaff}
+.time-grid progress::-webkit-progress-value {background:#6454bf}
+.time-grid progress::-moz-progress-bar {background:#6454bf}
+@media(max-width:360px){.time-dock .clock-link span {display:none}}

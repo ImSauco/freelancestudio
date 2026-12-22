@@ -3,10 +3,13 @@ node_modules/
 
 # Build and test output
 dist/
+release/
 coverage/
 .vite/
 
 # Environment files (keep examples in Git)
+*.pem
+*.freelio
 .env
 .env.*
 !.env.example
@@ -20,6 +23,16 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Local temporary files
+tmp/
+*.sqlite
+*.sqlite-*
+*.db
+*.pfx
+*.p12
+*.key
+*.cer
+*.crt
+freelio-copia-*.json
 .tmp-*
 *.tmp
 *.temp
@@ -30,4 +43,3 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 Desktop.ini
-

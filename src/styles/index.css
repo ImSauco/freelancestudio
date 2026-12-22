@@ -1,3 +1,15 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+@import './drive.css';
+@import './products.css';
+@import './autonomo.css';
+
+@import './overview.css';
+@import './finance.css';
+@import './directory.css';
+@import './time.css';
+@import './work.css';
+@import './calendar.css';
+
+@import './accessibility.css';

@@ -1,0 +1,8 @@
+project_id = "freelio"
+
+# Each handler validates its own credential (Supabase Auth or Stripe signature).
+[functions.stripe-events]
+verify_jwt = false
+
+[functions.billing]
+verify_jwt = false

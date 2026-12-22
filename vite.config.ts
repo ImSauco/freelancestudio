@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import path from 'path'
+import { build as bundle } from 'esbuild'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
@@ -17,7 +18,19 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [
+    {
+      name: 'freelio-desktop-ledger',
+      apply: 'build',
+      async generateBundle() {
+        const result = await bundle({
+          entryPoints: ['electron/fiscal.ts'], bundle: true, platform: 'node',
+          format: 'cjs', write: false, external: ['xmllint-wasm'],
+        })
+        this.emitFile({ type: 'asset', fileName: 'fiscal.cjs', source: result.outputFiles[0].contents })
+      },
+    },
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them

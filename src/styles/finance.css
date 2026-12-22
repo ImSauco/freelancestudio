@@ -1,0 +1,110 @@
+﻿.finance-page {--ink:#173449;--purple:#5646b2;--border:#dedde4;--paper:#fffefa}
+.ledger-buttons,.ledger-tabs,.ledger-actions,.expense-groups,.bill-bar,.bill-style {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ledger-buttons button,.ledger-tabs button,.ledger-actions :is(a,button),.bill-bar button,.bill-style button,.expense-categories button,.ledger-filters button {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid #dedde4;border-radius:12px;background:#fffefa;color:#173449;font:700 14px Manrope,Arial,sans-serif;cursor:pointer}
+.ledger-buttons svg,.ledger-actions svg,.bill-bar svg {width:17px;height:17px}
+.ledger-buttons button:last-child,.bill-bar .bill-save {background:#bc3f2d;color:white;border-color:transparent}
+.ledger-tabs {margin-bottom:18px;border-bottom:1px solid #17344922;gap:18px}
+.ledger-tabs button {background:none;border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 4px}
+.ledger-tabs button[aria-pressed=true] {border-color:var(--purple);color:var(--purple)}
+.ledger-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.ledger-stats article {background:#ebe7ff;border-radius:18px;padding:18px 20px;box-shadow:0 3px #17344909}
+.ledger-stats article:nth-child(2){background:#cdf1e5}
+.ledger-stats article:nth-child(3){background:#fff1c8}
+.ledger-stats article:nth-child(4){background:#ffdfd3}
+.ledger-stats span {font-weight:700;font-size:14px}
+.ledger-stats strong {display:block;font-size:clamp(21px,2vw,30px);letter-spacing:-.04em;margin-top:6px;overflow-wrap:anywhere}
+.expense-groups {margin:0 0 16px}
+.expense-groups span {display:flex;align-items:center;gap:6px;background:#fffefa;border-radius:14px;font-size:13px;padding:8px 12px}
+.expense-groups i,.expense-categories i {width:9px;height:9px;border-radius:50%}
+.register {background:var(--paper);border:1px solid #17344918;border-radius:20px;padding:20px;box-shadow:0 4px 0 #17344908}
+.ledger-filters {display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr 1fr auto;align-items:end;gap:10px}
+.ledger-filters label {min-width:0;font:700 13px Manrope,Arial,sans-serif}
+.ledger-filters svg {display:inline;vertical-align:middle}
+.ledger-filters :is(input,select) {margin-top:6px;width:100%;min-width:0;display:block;padding:8px;border:1px solid var(--border);background:white;color:var(--ink);height:40px;border-radius:10px;font:500 14px Manrope,Arial,sans-serif}
+.ledger-count,.register small {display:block;color:#546677;font-size:13px}
+.ledger-count {margin:18px 0 12px}
+.register>p {padding:40px 10px;text-align:center}
+.register table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px;text-align:left}
+.register :is(th,td) {padding:14px 8px;overflow-wrap:anywhere;vertical-align:middle}
+.register th {font-size:13px;background:#f5f3fa}
+.register td {border-bottom:1px solid #17344916}
+.register th:nth-child(1){width:25%}
+.register th:nth-child(2){width:17%}
+.register th:nth-child(3){width:13%}
+.register th:nth-child(4){width:14%}
+.register th:last-child {text-align:right}
+.register tbody tr:hover {background:#fbf9f0}
+.register .badge {padding:5px 9px;border-radius:20px;background:#ece9fa;color:#504393;font-size:12px;font-weight:700}
+.register .paid {background:#dcf4ea;color:#146453}
+.register .overdue {background:#ffe5de;color:#9e3325}
+.register .sent,.register .partial {background:#fff0c4;color:#77500b}
+.register .cancelled {background:#eee;color:#515151}
+.ledger-actions {justify-content:flex-end;gap:4px}
+.ledger-actions :is(a,button){padding:6px;min-width:34px;min-height:36px;font-size:12px;color:var(--purple)}
+.ledger-actions button:last-child {color:#b13f31}
+.ledger button:hover,.ledger-actions a:hover,.bill-bar button:hover,.bill-style button:hover,.ledger-buttons button:hover {box-shadow:0 0 0 2px #7364cc66}
+.expense-categories {border:none;margin:0;padding:0}
+.expense-categories button {margin:3px;padding:6px 9px;min-height:34px;font-size:13px}
+.expense-categories button[aria-pressed=true] {background:#eeeaff;border-color:#5545ad}
+.expense-form .receipt-drop {padding:14px;background:#f6f3ff;border:2px dashed #8275be;border-radius:12px;cursor:pointer}
+.expense-form .receipt-drop small {font-size:12px;text-transform:none;letter-spacing:normal}
+.expense-form summary {cursor:pointer}
+.expense-form .primary-art {width:100%}
+.bill-bar {position:sticky;z-index:6;top:0;padding:12px;background:#40368d;color:white;border-radius:14px;box-shadow:0 4px 15px #30245620;margin-bottom:10px}
+.bill-bar strong {margin-left:auto;font-size:18px;padding:0 12px;overflow-wrap:anywhere}
+.bill-bar .bill-save {background:#ffda77;color:#342965}
+.bill-style {padding:14px;background:#fffefa;color:#173449;border-radius:14px;margin-bottom:12px;gap:16px}
+.bill-style label {display:flex;align-items:center;gap:8px;font-size:14px}
+.bill-style .invoice-logo {margin:0}
+.bill-style input[type=color] {width:38px;height:36px;cursor:pointer}
+.bill-preview {width:100%;height:calc(100dvh - 130px);background:white;border:0;border-radius:16px}
+.invoice-paper .invoice-product-field select,.invoice-paper .line-edit input[type=number],.invoice-paper .line-edit b,.invoice-paper .invoice-options select {font-size:14px;min-width:0}
+.invoice-paper .invoice-product-field select {padding:8px}
+.invoice-paper label,.invoice-paper .line-head,.invoice-paper .invoice-parties span {font-size:12px}
+.invoice-paper .line-edit button {color:#a6362a}
+@media(max-width:1210px){
+ .ledger-filters {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:850px),(min-width:1001px) and (max-width:1120px){
+ .register table,.register tbody {display:block}
+ .register thead {display:none}
+ .register tr {display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--border);padding:16px 0}
+ .register td {border:none;padding:0}
+ .register td:nth-child(even){text-align:right}
+ .register td:last-child {grid-column:1/-1}
+ .ledger-actions {justify-content:flex-start;gap:8px}
+ .ledger-actions :is(a,button){min-width:42px;min-height:42px}
+ .finance-page .page-title {flex-direction:column;align-items:flex-start}
+}
+@media(max-width:750px){
+ .ledger-stats,.ledger-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ledger-stats article {padding:12px}
+ .ledger-stats span {font-size:13px}
+ .ledger-tabs {gap:10px}
+ .ledger-tabs button,.ledger-buttons button {font-size:13px;padding-inline:6px}
+ .register {padding:14px}
+ .bill-bar {border-radius:0;padding:8px;gap:6px}
+ .bill-bar button {font-size:13px;padding:7px 10px}
+ .bill-bar strong {flex:1 1 36%;padding:0 4px;font-size:16px}
+ .bill-bar button:nth-child(3) {margin-right:20%}
+ .bill-preview {height:calc(100dvh - 120px)}
+ .invoice-paper .invoice-product-field {grid-column:1/-1;margin-right:28px}
+ .invoice-paper .line-edit input[type=number]{width:100%;text-align:left;background:white;padding:10px;border:1px solid #dfdae8;border-radius:8px}
+ .invoice-paper .line-edit button {top:10px}
+ .invoice-paper .line-edit:before,.invoice-paper .line-edit:after {font-size:12px;grid-row:2}
+ .invoice-paper .line-edit:before {content:"Cantidad";grid-column:1}
+ .invoice-paper .line-edit:after {content:"Precio sin IVA";grid-column:2}
+}
+.finance-page .modal-back,.finance-page .modal-form {grid-template-columns:minmax(0,1fr)}
+.finance-page .modal:has(.expense-form) {width:min(640px,100%)}
+.finance-page .modal-form :is(label,input,select,fieldset,details,textarea,.profile-numbers) {min-width:0;max-width:100%}
+.finance-page .expense-form textarea {width:100%}
+.finance-page .expense-form .receipt-drop input {padding:8px;font-size:13px;width:100%}
+.finance-page .expense-form legend {font-size:14px;font-weight:700}
+.finance-page .expense-form .stock-unlimited input {width:18px}
+.invoice-paper button.add-line,.invoice-paper button.add-optional {font-size:14px;min-height:40px}
+@media(max-width:650px){
+ .finance-page .expense-form .profile-numbers {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .finance-page .expense-form .profile-numbers :is(input,select) {padding:10px 6px;width:100%;font-size:14px}
+ .finance-page .expense-form label {letter-spacing:.03em}
+}

@@ -1,0 +1,111 @@
+﻿.plan-info,
+.plan-summary {
+  display: grid;
+  gap: 12px;
+}
+.plan-info {
+  padding: 20px;
+  line-height: 1.5;
+}
+.plan-info p,
+.plan-summary h3 {
+  margin: 0;
+}
+.plan-info small {
+  color: #655e78;
+}
+.plan-summary {
+  margin-bottom: 20px;
+}
+.plan-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.plan-summary strong {
+  white-space: nowrap;
+  color: #5943bf;
+}
+.plan-summary button {
+  justify-self: start;
+}
+.fiscal-trial {
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.fiscal-trial summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.fiscal-trial section, .fiscal-trial label {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.fiscal-trial section {
+  margin-top: 16px;
+  border-top: 1px solid #17344926;
+  padding-top: 16px;
+}
+.fiscal-trial :is(select,input,code) {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  background: #6656c910;
+}
+.fiscal-trial div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.fiscal-trial small { font-size: 14px; }
+.fiscal-trial [role=alert] { color: #962e2e; }
+.subscription-test {
+  display: grid;
+  gap: 10px;
+  padding: 18px 0;
+  border-block: 1px solid #17344926;
+}
+.subscription-test > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.subscription-test a {
+  text-decoration: underline;
+  color: #5943bf;
+}
+.account-panel {
+  overflow-wrap: anywhere;
+}
+.account-panel strong {
+  white-space: normal;
+}
+.account-panel input {
+  max-width: 390px;
+  padding: 12px;
+  border: 1px solid #17344940;
+  border-radius: 12px;
+}
+.account-switch {
+  color: #5943bf;
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.license-details {
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.plan-summary label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.plan-summary input[type="file"] {
+  width: 100%;
+  min-width: 0;
+}

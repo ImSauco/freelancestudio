@@ -1,0 +1,13 @@
+.google-connect,.google-onboarding{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #17344924;border-radius:12px;background:#fff;color:#173449;font-weight:600;cursor:pointer}
+.google-connect{width:100%;padding:12px;margin-top:18px}
+.google-connect span,.google-onboarding span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#4285f4 25%,#34a853 25% 50%,#fbbc05 50% 75%,#ea4335 75%);color:#fff;font-weight:800}
+.google-onboarding{width:100%;margin-top:12px;padding:12px}
+.google-connect:disabled,.google-onboarding:disabled,.drive-actions button:disabled{opacity:.55;cursor:not-allowed}
+.config-note{display:block;margin-top:10px;color:#8a7474;font-size:9px;line-height:1.5}
+.drive-status{display:grid;gap:5px;margin-top:16px;padding:14px;border:1px solid #17344918;border-radius:13px;background:#fffdf8}
+.drive-status:before{content:"";width:8px;height:8px;border-radius:50%;background:#f4c95d}
+.drive-status.synced:before{background:#39d6a4}.drive-status.error:before{background:#ed5a45}
+.drive-status b{font-size:12px}.drive-status small{font-size:9px;color:#68767b}
+.drive-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.drive-actions button{padding:10px 12px;border:0;border-radius:10px;background:#6656c9;color:white;font-size:10px;cursor:pointer}
+.drive-actions button:last-child{background:#1734490d;color:#6b5e63}
