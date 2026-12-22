@@ -24,11 +24,17 @@ export function useWorkspace(repository: WorkspaceRepository) {
       })
       .catch((error: unknown) => {
         if (!active) return;
-        setLoadError(
-          error instanceof Error && error.message === "UNSUPPORTED_VERSION"
-            ? "Este espacio se guardó con una versión más reciente. Actualiza Freelio para abrirlo."
-            : "No se pudo leer el espacio local. Se han conservado los datos originales.",
-        );
+        const code = error instanceof Error ? error.message : "";
+        let message = "No se pudo leer el espacio local.";
+        if (code === "UNSUPPORTED_VERSION")
+          message = "Este espacio se guardó con una versión más reciente. Actualiza Freelio para abrirlo.";
+        else if (error instanceof DOMException && error.name === "SecurityError")
+          message = "El navegador ha bloqueado el almacenamiento. Permite los datos de este sitio y vuelve a intentarlo.";
+        else if (code === "SQLite unavailable")
+          message = "La conexión con la base de datos de escritorio no está disponible. Reinicia Freelio.";
+        else if (error instanceof SyntaxError || code === "invalid")
+          message = "La copia guardada no tiene un formato que Freelio pueda leer.";
+        setLoadError(message + " Se han conservado los datos originales.");
         setLoading(false);
       });
     return () => {

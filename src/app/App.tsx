@@ -11,6 +11,9 @@ export default function App({ platform = browserPlatform }: { platform?: Platfor
   return (
     <PlatformContext.Provider value={platform}>
       <PlanProvider>
+        {platform.temporary && <div role="status" style={{padding:10,background:"#fff0bc",color:"#342957",textAlign:"center"}}>
+          Prueba temporal · Los cambios se perderán al recargar o cerrar la pestaña.
+        </div>}
         <WorkspaceRoot repository={repository} />
       </PlanProvider>
     </PlatformContext.Provider>

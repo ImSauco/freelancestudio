@@ -76,7 +76,7 @@ export function Shell({
   const show = usePlanNotice();
   const cloud = useActiveCloud();
   const allow = useCreateGuard(source);
-  const { notify } = usePlatform();
+  const { notify, temporary } = usePlatform();
   const { printInvoice, downloadBackup } = useDocuments(source.preferences.currency);
   const [view, setView] = useState<View>("dashboard");
   const [mobile, setMobile] = useState(false);
@@ -250,7 +250,7 @@ export function Shell({
                       ? "Conflicto: Drive tiene cambios nuevos"
                       : drive.state === "error"
                         ? "Guardado local · error en Drive"
-                        : "Cambios guardados en local"}
+                          : temporary ? "Prueba temporal · Sin guardar" : "Cambios guardados en local"}
           </span>
           <button onClick={() => downloadBackup(data)}>
             <FileText size={15} /> Exportar copia

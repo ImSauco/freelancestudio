@@ -1,5 +1,6 @@
 ﻿import type { WorkspaceStorage } from "../storage/repository";
 export interface Platform {
+  temporary?: boolean;
   storage: WorkspaceStorage;
   download: (filename: string, contents: string, mime: string) => void;
   printPreview: (html: string) => void;

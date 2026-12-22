@@ -98,6 +98,8 @@ function createWindow() {
     },
   });
   mainWindow = window;
+  // Distinguish our desktop shell from other Electron-based browsers even if preload fails.
+  window.webContents.setUserAgent(window.webContents.getUserAgent() + " FreelioDesktop/1");
   window.once("ready-to-show", () => window.show());
   window.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:\/\//i.test(url)) void shell.openExternal(url);

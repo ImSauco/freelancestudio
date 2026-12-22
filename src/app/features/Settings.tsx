@@ -2,6 +2,7 @@ import { access } from "../plans";
 import { PlanSummary, usePlanNotice } from "../PlanUI";
 import { PageTitle } from "../SharedUI";
 import { AccountPanel } from "./Account";
+import { usePlatform } from "../platform";
 import { FiscalTrial } from "./FiscalTrial";
 import { CloudPanel, useActiveCloud } from "./CloudSync";
 import type { AppData, DriveControls, Preferences } from "../types";
@@ -21,13 +22,16 @@ export function SettingsPage({
   const show = usePlanNotice();
   const connected = p.syncMode === "google";
   const cloud = useActiveCloud();
+  const {temporary} = usePlatform();
   const busy = drive.state === "connecting" || drive.state === "saving";
   return (
     <section className="page">
       <PageTitle kicker="Tu manera de trabajar" title="Ajustes" />
-      <PlanSummary data={data} />
-      <AccountPanel />
-      <CloudPanel />
+      {!temporary && <>
+        <PlanSummary data={data} />
+        <AccountPanel />
+        <CloudPanel />
+      </>}
       <FiscalTrial data={data} />
       <div className="settings-grid">
         <div className="panel">
@@ -51,7 +55,8 @@ export function SettingsPage({
         </div>
         <div className="panel">
           <h3>Datos y sincronización</h3>
-          {cloud ? <p>Detén la sincronización de Freelio para conectar Google Drive.</p> : !access.drive ? (
+          {temporary ? <p>Descarga una copia si quieres conservar los cambios de esta prueba.</p> :
+          cloud ? <p>Detén la sincronización de Freelio para conectar Google Drive.</p> : !access.drive ? (
             <>
               <p>Guardado local. Las copias manuales en Google Drive están disponibles con Pro.</p>
               <button className="google-connect" onClick={() => show("drive")}>

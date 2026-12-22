@@ -3,6 +3,7 @@ import type { Profile } from "../types";
 import { ArrowRight, BriefcaseBusiness } from "lucide-react";
 import { editableNumber } from "../format";
 import { ImagePicker } from "../features/Profile";
+import { usePlatform } from "../platform";
 export function Onboarding({
   onFinish,
   onGoogle,
@@ -15,6 +16,7 @@ export function Onboarding({
   googleConfigured: boolean;
 }) {
   const [step, setStep] = useState(0);
+  const {temporary} = usePlatform();
   const [form, setForm] = useState<Profile>({
     name: "",
     business: "",
@@ -48,8 +50,8 @@ export function Onboarding({
               <em>No a ciegas.</em>
             </h1>
             <p className="intro">
-              Tiempo, dinero, clientes y foco en un único lugar. Tus datos se guardan solo en este
-              dispositivo.
+              {temporary ? "Usa datos ficticios. El espacio original se mantiene intacto." :
+                "Tiempo, dinero, clientes y foco en un único lugar. Tus datos se guardan solo en este dispositivo."}
             </p>
             <button className="primary-art" onClick={() => setStep(1)}>
               Crear mi espacio <ArrowRight size={18} />
@@ -139,7 +141,7 @@ export function Onboarding({
               Entrar a mi dashboard <ArrowRight size={18} />
             </button>
             <p className="local-note">
-              <span /> Guardado local · sin registro · privado
+              <span /> {temporary ? "Prueba temporal · Sin guardado" : "Guardado local · sin registro · privado"}
             </p>
           </form>
         )}
